@@ -282,7 +282,73 @@ function setBearMood(mood) {
   g.innerHTML = BEAR_MOODS[mood] || BEAR_MOODS.default;
 }
 
-/* ---- Scene DOM --------------------------------------------------------- */
+/* ---- Layout guide overlay: hover icon to see page zones ---------------- */
+function initLayoutGuide() {
+  const icon = document.createElement("div");
+  icon.id = "layoutGuideIcon";
+  icon.textContent = "❓";
+  icon.title = "Where is everything? Hover to see.";
+  document.body.appendChild(icon);
+
+  const overlay = document.createElement("div");
+  overlay.id = "layoutGuideOverlay";
+  overlay.innerHTML = `
+    <div class="lg-zone" id="lgZoneMission"><span class="lg-label">📖 Read the instruction &amp; title here</span></div>
+    <div class="lg-zone" id="lgZoneCode"><span class="lg-label">✏️ Write your code here</span></div>
+    <div class="lg-zone" id="lgZoneScene"><span class="lg-label">🎮 Watch the scene &amp; trace here</span></div>
+  `;
+  document.body.appendChild(overlay);
+
+  icon.addEventListener("mouseenter", () => {
+    overlay.classList.add("lg-active");
+    document.body.classList.add("lg-overlay-active");
+
+    const mission = document.querySelector(".mission-header");
+    const title = document.getElementById("title");
+    const task = document.getElementById("task");
+    const editor = document.querySelector(".editor-shell");
+    const code = document.getElementById("code");
+    const scene = document.getElementById("module-scene");
+    const stage = document.getElementById("stagePanel");
+
+    const zm = document.getElementById("lgZoneMission");
+    const zc = document.getElementById("lgZoneCode");
+    const zs = document.getElementById("lgZoneScene");
+
+    if (zm && mission) {
+      const r = mission.getBoundingClientRect();
+      const t = title?.getBoundingClientRect();
+      const tk = task?.getBoundingClientRect();
+      const top = Math.min(r.top, t?.top ?? r.top, tk?.top ?? r.top);
+      const bottom = Math.max(r.bottom, t?.bottom ?? r.bottom, tk?.bottom ?? r.bottom);
+      zm.style.top = top + "px";
+      zm.style.left = r.left + "px";
+      zm.style.width = r.width + "px";
+      zm.style.height = (bottom - top) + "px";
+    }
+    if (zc && (editor || code)) {
+      const el = editor || code;
+      const r = el.getBoundingClientRect();
+      zc.style.top = r.top + "px";
+      zc.style.left = r.left + "px";
+      zc.style.width = r.width + "px";
+      zc.style.height = r.height + "px";
+    }
+    if (zs && (scene || stage)) {
+      const el = scene || stage;
+      const r = el.getBoundingClientRect();
+      zs.style.top = r.top + "px";
+      zs.style.left = r.left + "px";
+      zs.style.width = r.width + "px";
+      zs.style.height = r.height + "px";
+    }
+  });
+
+  icon.addEventListener("mouseleave", () => {
+    overlay.classList.remove("lg-active");
+    document.body.classList.remove("lg-overlay-active");
+  });
+}
 export function init(container) {
   root = container;
   root.innerHTML = `
@@ -307,6 +373,7 @@ export function init(container) {
   if (stepbar && actionRow) {
     actionRow.parentNode.appendChild(stepbar);
   }
+  initLayoutGuide();
   setTimeout(() => {
     const firstTab = document.querySelector(".level-tab.active");
     if (!firstTab || !firstTab.classList.contains("completed")) guideStage("read");
