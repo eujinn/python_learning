@@ -244,7 +244,7 @@ function run() {
   try {
     prog = parse(els.code.value, L.names, st.moduleInfo.commands || [], st.moduleInfo.allowedSyntax || []);
   } catch (e) {
-    if (e instanceof PyErr) { msg("🐞 " + e.message, "bad"); showAphorism(); return; }
+    if (e instanceof PyErr) { msg("🐞 " + e.message, "bad"); playSound("assets/incorrect.mp3"); showAphorism(); return; }
     throw e;
   }
   const T = [];
@@ -255,7 +255,7 @@ function run() {
     const env = Object.assign({}, env0), ev = [];
     const ctx = { gates: st.moduleInfo.allowedSyntax || [], commands: st.moduleInfo.commands || [], stdout: [], inputs: testInputs };
     try { tr(prog, env, ev, ctx); }
-    catch (e) { msg("🐞 Something went wrong inside your spell.", "bad"); showAphorism(); return; }
+    catch (e) { msg("🐞 Something went wrong inside your spell.", "bad"); playSound("assets/incorrect.mp3"); showAphorism(); return; }
     const callEvents = ev.filter(x => x.k == "call");
     const calls = callEvents.map(c => c.f);
     const sigs = callEvents.map(c => c.args && c.args.length ? c.f + "(" + c.args.map(a => a === undefined || a === null ? "None" : String(a)).join(", ") + ")" : c.f + "()");
@@ -324,9 +324,9 @@ function playSound(src, offset) {
   try {
     const a = document.createElement("audio");
     a.src = src;
-    a.volume = 0.5;
     if (offset) a.currentTime = offset;
-    a.play();
+    const p = a.play();
+    if (p) p.catch(() => {});
   } catch (_) {}
 }
 
