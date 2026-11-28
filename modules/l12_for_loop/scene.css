@@ -17,6 +17,35 @@ body.guide-write .card-panel:first-child > :not(.mission-header):not(.mission-ti
   pointer-events: none !important;
 }
 
+#guideBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin: 6px 0 10px;
+  background: var(--bg-card);
+  border: 2px solid var(--warning);
+  border-radius: var(--radius-md, 14px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.7);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-main);
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+#guideBar:hover {
+  box-shadow: 0 5px 14px rgba(0,0,0,0.2);
+  transform: translateY(-1px);
+}
+#guideBar.guide-read {
+  border-left: 5px solid var(--warning);
+  background: linear-gradient(135deg, var(--bg-card) 0%, #fef8f0 100%);
+}
+#guideBar.guide-write {
+  border-left: 5px solid var(--success, #16a34a);
+  background: linear-gradient(135deg, var(--bg-card) 0%, #f0fff4 100%);
+}
+
 #skip { display: none !important; }
 
 /* ── Young-student mode: hide extra UI, bigger type ───────────────────── */
