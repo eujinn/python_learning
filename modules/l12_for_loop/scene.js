@@ -102,20 +102,22 @@ function guideStage(stage) {
   if (!_guideBar) {
     _guideBar = document.createElement("div");
     _guideBar.id = "guideBar";
-    _guideBar.style.cssText = "color:var(--ink-muted);padding:6px 0;font-size:0.9rem;cursor:pointer;border-bottom:1px dashed var(--border-line);margin:2px 0 8px;";
     const task = document.getElementById("task");
     if (task && task.parentNode) task.parentNode.insertBefore(_guideBar, task.nextSibling);
     else document.querySelector(".card-panel:first-child")?.appendChild(_guideBar);
     _guideBar.onclick = () => { if (_guideEl === "read" || _guideEl === "write") guideNext(); };
   }
   if (stage === "read") {
+    _guideBar.className = "guide-read";
     _guideBar.innerHTML = "👆 Step 1: Read the instruction. <b>Click the instruction or this bar to continue.</b> 👆👆👆";
     _guideBar.style.display = "";
   } else if (stage === "write") {
+    _guideBar.className = "guide-write";
     _guideBar.textContent = "✏️ Step 2: Write your code, then press ▶ Run step by step.";
     _guideBar.style.display = "";
   } else {
     guideStage(null);
+    _guideBar.className = "";
     _guideBar.style.display = "none";
   }
 }
