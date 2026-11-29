@@ -301,55 +301,81 @@ function initLayoutGuide() {
   `;
   document.body.appendChild(overlay);
 
-  icon.addEventListener("mouseenter", () => {
-    overlay.classList.add("lg-active");
-    document.body.classList.add("lg-overlay-active");
+  icon.addEventListener("mouseenter", () => showGuide());
+  icon.addEventListener("mouseleave", () => hideGuide());
 
-    const mission = document.querySelector(".mission-header");
-    const title = document.getElementById("title");
-    const task = document.getElementById("task");
-    const editor = document.querySelector(".editor-shell");
-    const code = document.getElementById("code");
-    const scene = document.getElementById("module-scene");
-    const stage = document.getElementById("stagePanel");
+  setTimeout(showGuide, 400);
+  setTimeout(hideGuide, 3400);
+}
 
-    const zm = document.getElementById("lgZoneMission");
-    const zc = document.getElementById("lgZoneCode");
-    const zs = document.getElementById("lgZoneScene");
+function showGuide() {
+  const overlay = document.getElementById("layoutGuideOverlay");
+  if (!overlay) return;
+  overlay.classList.add("lg-active");
+  document.body.classList.add("lg-overlay-active");
 
-    if (zm && mission) {
-      const r = mission.getBoundingClientRect();
-      const t = title?.getBoundingClientRect();
-      const tk = task?.getBoundingClientRect();
-      const top = Math.min(r.top, t?.top ?? r.top, tk?.top ?? r.top);
-      const bottom = Math.max(r.bottom, t?.bottom ?? r.bottom, tk?.bottom ?? r.bottom);
+  const mission = document.querySelector(".mission-header");
+  const title = document.getElementById("title");
+  const task = document.getElementById("task");
+  const editor = document.querySelector(".editor-shell");
+  const code = document.getElementById("code");
+  const scene = document.getElementById("module-scene");
+  const stage = document.getElementById("stagePanel");
+
+  const zm = document.getElementById("lgZoneMission");
+  const zc = document.getElementById("lgZoneCode");
+  const zs = document.getElementById("lgZoneScene");
+
+  // Show zones that can be positioned, hide the rest
+  if (zm && mission) {
+    const r = mission.getBoundingClientRect();
+    const t = title?.getBoundingClientRect();
+    const tk = task?.getBoundingClientRect();
+    const top = Math.min(r.top, t?.top ?? r.top, tk?.top ?? r.top);
+    const bottom = Math.max(r.bottom, t?.bottom ?? r.bottom, tk?.bottom ?? r.bottom);
+    if (r.width > 0 && r.height > 0) {
+      zm.style.display = "";
       zm.style.top = top + "px";
       zm.style.left = r.left + "px";
       zm.style.width = r.width + "px";
       zm.style.height = (bottom - top) + "px";
+    } else {
+      zm.style.display = "none";
     }
-    if (zc && (editor || code)) {
-      const el = editor || code;
-      const r = el.getBoundingClientRect();
+  }
+  if (zc && (editor || code)) {
+    const el = editor || code;
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      zc.style.display = "";
       zc.style.top = r.top + "px";
       zc.style.left = r.left + "px";
       zc.style.width = r.width + "px";
       zc.style.height = r.height + "px";
+    } else {
+      zc.style.display = "none";
     }
-    if (zs && (scene || stage)) {
-      const el = scene || stage;
-      const r = el.getBoundingClientRect();
+  }
+  if (zs && (scene || stage)) {
+    const el = scene || stage;
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      zs.style.display = "";
       zs.style.top = r.top + "px";
       zs.style.left = r.left + "px";
       zs.style.width = r.width + "px";
       zs.style.height = r.height + "px";
+    } else {
+      zs.style.display = "none";
     }
-  });
+  }
+}
 
-  icon.addEventListener("mouseleave", () => {
-    overlay.classList.remove("lg-active");
-    document.body.classList.remove("lg-overlay-active");
-  });
+function hideGuide() {
+  const overlay = document.getElementById("layoutGuideOverlay");
+  if (!overlay) return;
+  overlay.classList.remove("lg-active");
+  document.body.classList.remove("lg-overlay-active");
 }
 export function init(container) {
   root = container;
