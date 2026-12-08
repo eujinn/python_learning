@@ -1,12 +1,9 @@
 
 ===============================================
-Exercise 1: Exercise 1: Recap — Choose the Flavor
+Exercise 1: Exercise 1: Recap — Serve a Scoop
 -----------------------------------------------
 
-if order == "vanilla":
-    scoop("vanilla")
-else:
-    scoop("chocolate")
+scoop("vanilla")
 
 
 ===============================================
@@ -50,7 +47,7 @@ scoop("vanilla")
 
 
 ===============================================
-Exercise 6: Exercise 6: Repeat with for
+Exercise 6: Exercise 6: Fill in the Count
 -----------------------------------------------
 
 for i in range(3):
@@ -58,7 +55,7 @@ for i in range(3):
 
 
 ===============================================
-Exercise 7: Exercise 7: Loop, then One More
+Exercise 7: Exercise 7: Debug — Wrong Indentation
 -----------------------------------------------
 
 for i in range(3):
@@ -67,7 +64,7 @@ scoop("strawberry")
 
 
 ===============================================
-Exercise 8: Exercise 8: The Flavor Box
+Exercise 8: Exercise 8: From Scratch — Variable in Loop
 -----------------------------------------------
 
 flavor = "mango"
@@ -76,7 +73,7 @@ for i in range(2):
 
 
 ===============================================
-Exercise 9: Exercise 9: Count from the Customer
+Exercise 9: Exercise 9: Fill in the Loop Header
 -----------------------------------------------
 
 for i in range(n):
@@ -84,7 +81,7 @@ for i in range(n):
 
 
 ===============================================
-Exercise 10: Exercise 10: Topping After the Loop
+Exercise 10: Exercise 10: Fill In — Loop Then Topping
 -----------------------------------------------
 
 for i in range(2):
