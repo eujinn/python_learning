@@ -11,40 +11,38 @@
 
 export const LESSONS = [
   /* ============================ RECAP (1–4) ============================ */
+  /* Ex 1: Guided typing — warm-up with scoop() syntax */
   {
     id: 1,
     tier: "recap",
-    title: "Exercise 1: Recap — Choose the Flavor",
-    storyProblem: "Welcome back! Lesson 11 was about if/else. Bear orders vanilla or chocolate — use if/else to serve the right flavor.",
-    concept: "if / else recap",
+    title: "Exercise 1: Recap — Serve a Scoop",
+    storyProblem: "Welcome back! Type the command that serves one vanilla scoop to Bear.",
+    concept: "Guided typing — scoop() command",
     learnFirst: {
-      problem: "Serve different flavors for different orders.",
-      knownInfo: "if asks a question; else handles everything different.",
-      pythonQuestion: "Is order == \"vanilla\"?",
-      whyPath: "True runs the if branch, False runs the else branch.",
-      action: "Write if order == \"vanilla\": scoop(\"vanilla\") else: scoop(\"chocolate\").",
-      learned: "if/else picks one branch."
+      problem: "Bear wants one vanilla scoop.",
+      knownInfo: "scoop(flavor) serves a scoop. The flavor goes inside quotes.",
+      pythonQuestion: "No question — just type scoop(\"vanilla\").",
+      whyPath: "Python runs your line immediately.",
+      action: "Type scoop(\"vanilla\") with quotes.",
+      learned: "Commands with text arguments need quotes."
     },
     vocabulary: [
-      { term: "if", meaning: "Runs a block when a question is True." },
-      { term: "else", meaning: "Runs when the if question is False." }
+      { term: "scoop()", meaning: "Serves a scoop into the bowl." },
+      { term: "Argument", meaning: "The value inside the brackets." }
     ],
     hints: [
-      "Concept Clue: Check if order == \"vanilla\".",
-      "Structure Guide:\nif order == \"vanilla\":\n    scoop(\"vanilla\")\nelse:\n    scoop(\"chocolate\")",
-      "Guided Correction: Both branches serve a flavor; keep quotes and colons."
+      "Concept Clue: scoop() needs the flavor in quotes.",
+      "Structure Guide:\nscoop(\"___\")",
+      "Guided Correction: Write scoop(\"vanilla\")."
     ],
-    starterCode: '# Serve vanilla or chocolate:\n',
-    solution: 'if order == "vanilla":\n    scoop("vanilla")\nelse:\n    scoop("chocolate")',
-    variables: ["order"],
-    base: { order: "vanilla" },
-    tests: [
-      { environment: { order: "vanilla" }, want: ["scoop(vanilla)"], label: "order = vanilla" },
-      { environment: { order: "chocolate" }, want: ["scoop(chocolate)"], label: "order = chocolate" }
-    ],
-    teacherExplanation: "Recap Lesson 11: one condition selects between two commands.",
-    commonMistakes: ["Using one = instead of ==", "Forgetting the colon", "Not indenting the scoop"],
-    studentReflection: "I can use if/else to choose a flavor."
+    starterCode: '# Serve one vanilla scoop:\n',
+    solution: 'scoop("vanilla")',
+    variables: [],
+    base: {},
+    tests: [{ environment: {}, want: ["scoop(vanilla)"], label: "one vanilla scoop" }],
+    teacherExplanation: "Guided typing warm-up — first time seeing scoop() in this module.",
+    commonMistakes: ["Forgetting quotes", "Writing scoop vanilla without brackets"],
+    studentReflection: "I can call a command with a text argument."
   },
   {
     id: 2,
@@ -145,6 +143,7 @@ export const LESSONS = [
   },
 
   /* ============================ BASIC (5–10) =========================== */
+  /* Ex 5: Guided typing — scoop() with argument */
   {
     id: 5,
     tier: "basic",
@@ -177,114 +176,118 @@ export const LESSONS = [
     commonMistakes: ["Writing scoop vanilla", "Forgetting quotes"],
     studentReflection: "I can call a command with a text argument."
   },
+  /* Ex 6: Fill in the blank — range count */
   {
     id: 6,
     tier: "basic",
-    title: "Exercise 6: Repeat with for",
-    storyProblem: "Bear wants 3 vanilla scoops. Use a for loop with range(3) and keep scoop(\"vanilla\") indented underneath.",
-    concept: "for + range",
+    title: "Exercise 6: Fill in the Count",
+    storyProblem: "Bear wants 3 vanilla scoops. The loop line is almost complete — fill in the number so it repeats 3 times.",
+    concept: "Fill in the blank — range count",
     learnFirst: {
-      problem: "Serve the same scoop three times.",
-      knownInfo: "for i in range(3): repeats the indented lines 3 times.",
-      pythonQuestion: "How many times does range(3) repeat?",
-      whyPath: "The indented scoop runs once per number 0,1,2.",
-      action: "Write for i in range(3): then indent scoop(\"vanilla\").",
-      learned: "A for loop repeats its indented block."
+      problem: "The loop needs a number to repeat 3 times.",
+      knownInfo: "for i in range(...): repeats the indented lines that many times.",
+      pythonQuestion: "What number goes inside range() to repeat 3 times?",
+      whyPath: "range(3) counts 0,1,2 — three total repeats.",
+      action: "Replace ___ with the right number.",
+      learned: "The number in range() is the repeat count."
     },
     vocabulary: [{ term: "range(3)", meaning: "Repeats the block 3 times." }],
     hints: [
-      "Concept Clue: range(3) repeats three times.",
+      "Concept Clue: range(3) means repeat 3 times. The blank needs the number 3.",
       "Structure Guide:\nfor i in range(3):\n    scoop(\"vanilla\")",
-      "Guided Correction: Indent the scoop under the for line."
+      "Guided Correction: Replace ___ with 3."
     ],
-    starterCode: '# Serve 3 vanilla scoops with a loop:\nscoop("vanilla")',
+    starterCode: '# Serve 3 vanilla scoops:\nfor i in range(___):\n    scoop("vanilla")',
     solution: 'for i in range(3):\n    scoop("vanilla")',
     variables: [],
     base: {},
     tests: [{ environment: {}, want: ["scoop(vanilla)", "scoop(vanilla)", "scoop(vanilla)"], label: "3 vanilla scoops" }],
-    teacherExplanation: "Show the loop as 'repeat N times'; only the indented line repeats.",
-    commonMistakes: ["Forgetting the colon", "Not indenting the scoop"],
-    studentReflection: "I can repeat a command with for and range."
+    teacherExplanation: "Fill-in-the-blank: student only changes ___ to 3; the rest is provided.",
+    commonMistakes: ["Writing 3 with quotes", "Leaving the blank unfilled"],
+    studentReflection: "I know range(3) repeats the loop 3 times."
   },
+  /* Ex 7: Debugging — fix indentation (strawberry inside the loop instead of after) */
   {
     id: 7,
     tier: "basic",
-    title: "Exercise 7: Loop, then One More",
-    storyProblem: "Serve 3 vanilla scoops in a loop, then add 1 strawberry scoop after the loop (not indented).",
-    concept: "Loop scope",
+    title: "Exercise 7: Debug — Wrong Indentation",
+    storyProblem: "The strawberry scoop is INDENTED so it runs INSIDE the loop. Move it to the LEFT edge so it runs ONCE after the loop.",
+    concept: "Debug — fix indentation outside the loop",
     learnFirst: {
-      problem: "Some commands repeat; the last one runs once.",
-      knownInfo: "Indented lines repeat; un-indented lines run once.",
-      pythonQuestion: "Which scoop runs only once?",
-      whyPath: "The un-indented strawberry line runs after the loop finishes.",
-      action: "Loop 3 vanilla, then scoop strawberry at the left edge.",
-      learned: "Indentation decides what is inside the loop."
+      problem: "The strawberry line is indented — Python runs it 3 times instead of once after.",
+      knownInfo: "Indented lines are inside the loop; un-indented lines run after.",
+      pythonQuestion: "Which line does NOT belong inside the loop?",
+      whyPath: "Only the loop body repeats. Un-indent strawberry to run after the loop.",
+      action: "Remove the 4 spaces before scoop(\"strawberry\").",
+      learned: "Un-indented lines run after the loop, not inside it."
     },
     vocabulary: [{ term: "indentation", meaning: "Spaces at the start of a line show block membership." }],
     hints: [
-      "Concept Clue: Put the strawberry scoop at the left edge after the loop.",
+      "Concept Clue: The strawberry line has spaces before it — those put it inside the loop.",
       "Structure Guide:\nfor i in range(3):\n    scoop(\"vanilla\")\nscoop(\"strawberry\")",
-      "Guided Correction: Do not indent scoop(\"strawberry\")."
+      "Guided Correction: Delete the spaces before scoop(\"strawberry\") so it is at the left edge."
     ],
-    starterCode: 'for i in range(3):\n    scoop("vanilla")',
+    starterCode: '# Bug: strawberry is inside the loop\nfor i in range(3):\n    scoop("vanilla")\n    scoop("strawberry")',
     solution: 'for i in range(3):\n    scoop("vanilla")\nscoop("strawberry")',
     variables: [],
     base: {},
     tests: [{ environment: {}, want: ["scoop(vanilla)", "scoop(vanilla)", "scoop(vanilla)", "scoop(strawberry)"], label: "3 vanilla then 1 strawberry" }],
-    teacherExplanation: "The ordering test proves the loop finished before the last line.",
-    commonMistakes: ["Indenting the strawberry line", "Putting it before the loop"],
-    studentReflection: "I know which lines are inside and outside a loop."
+    teacherExplanation: "Debug: student must remove indentation from the post-loop command.",
+    commonMistakes: ["Removing too many spaces", "Also removing the colon"],
+    studentReflection: "I can fix a command inside the loop that should be outside."
   },
+  /* Ex 8: From scratch — variable + loop */
   {
     id: 8,
     tier: "basic",
-    title: "Exercise 8: The Flavor Box",
-    storyProblem: "Store flavor = \"mango\", then loop range(2) serving scoop(flavor) — no quotes around the variable.",
-    concept: "Variables inside a loop",
+    title: "Exercise 8: From Scratch — Variable in Loop",
+    storyProblem: "Write the whole program from scratch: store \"mango\" in a variable, then use a loop to serve 2 scoops of that flavor.",
+    concept: "From scratch — variables + loop",
     learnFirst: {
-      problem: "Use a variable in a command.",
-      knownInfo: "flavor = \"mango\" stores a word.",
-      pythonQuestion: "Does scoop(flavor) need quotes?",
-      whyPath: "flavor is a box name, so no quotes.",
-      action: "Assign flavor, then loop scoop(flavor).",
-      learned: "Variables go inside brackets without quotes."
+      problem: "Build a loop program that uses a variable — no code provided.",
+      knownInfo: "Variables go inside brackets without quotes.",
+      pythonQuestion: "How do you write a variable name inside a command?",
+      whyPath: "No quotes reads the box value.",
+      action: "Write the assignment, the loop header, and the scoops.",
+      learned: "I can write a complete variable + loop program from scratch."
     },
     vocabulary: [{ term: "variable", meaning: "A named box holding a value." }],
     hints: [
-      "Concept Clue: scoop(flavor) has no quotes around flavor.",
+      "Concept Clue: Start with flavor = \"mango\", then write the loop, then indent scoop(flavor).",
       "Structure Guide:\nflavor = \"mango\"\nfor i in range(2):\n    scoop(flavor)",
-      "Guided Correction: Quotes go around mango, not around flavor."
+      "Guided Correction: scoop(flavor) has NO quotes around flavor."
     ],
-    starterCode: 'flavor = "mango"\nfor i in range(2):\n    scoop("flavor")',
+    starterCode: '# Your turn: use a variable and a loop to serve 2 mango scoops\n',
     solution: 'flavor = "mango"\nfor i in range(2):\n    scoop(flavor)',
     variables: [],
     base: {},
     tests: [{ environment: {}, want: ["scoop(mango)", "scoop(mango)"], label: "2 mango scoops" }],
-    teacherExplanation: "The variable resolves to mango; quoting the name is a common mistake.",
-    commonMistakes: ["scoop(\"flavor\")", "Forgetting the assignment"],
-    studentReflection: "I can use a variable as a command argument."
+    teacherExplanation: "From scratch: no code scaffold. Student writes the full program.",
+    commonMistakes: ["Forgetting to assign flavor", "Quoting the variable", "Missing colon"],
+    studentReflection: "I can write a loop with a variable from scratch."
   },
+  /* Ex 9: Fill in the blank — loop header */
   {
     id: 9,
     tier: "basic",
-    title: "Exercise 9: Count from the Customer",
-    storyProblem: "Bear tells you n — how many scoops. Loop range(n) serving vanilla so the count matches the order.",
-    concept: "Variables in range()",
+    title: "Exercise 9: Fill in the Loop Header",
+    storyProblem: "Bear tells you n — how many scoops. The loop body is written — fill in the loop HEADER so it repeats n times.",
+    concept: "Fill in the blank — range(n)",
     learnFirst: {
-      problem: "Each customer wants a different number of scoops.",
-      knownInfo: "n is a whole number.",
-      pythonQuestion: "for i in range(n) — how many repeats?",
+      problem: "The loop header is missing — only the scoop line is given.",
+      knownInfo: "range(n) repeats n times.",
+      pythonQuestion: "What goes in the blank so the loop uses n?",
       whyPath: "range(n) reads the number in n.",
-      action: "Write for i in range(n): scoop(\"vanilla\").",
-      learned: "A variable can go inside range()."
+      action: "Fill in the for line: for i in range(n):",
+      learned: "range(n) lets the loop count change with the customer."
     },
     vocabulary: [{ term: "range(n)", meaning: "Repeats n times." }],
     hints: [
-      "Concept Clue: Use range(n) with no quotes.",
+      "Concept Clue: The loop header needs 'for i in range(n):' — only the beginning is missing.",
       "Structure Guide:\nfor i in range(n):\n    scoop(\"vanilla\")",
-      "Guided Correction: Change range(3) to range(n)."
+      "Guided Correction: Replace ___ with 'for i'."
     ],
-    starterCode: '# n = how many scoops?\nscoop("vanilla")',
+    starterCode: '# n = how many scoops?\n___ in range(n):\n    scoop("vanilla")',
     solution: 'for i in range(n):\n    scoop("vanilla")',
     variables: ["n"],
     base: {},
@@ -293,38 +296,39 @@ export const LESSONS = [
       { environment: { n: 4 }, want: ["scoop(vanilla)", "scoop(vanilla)", "scoop(vanilla)", "scoop(vanilla)"], label: "n = 4" },
       { environment: { n: 1 }, want: ["scoop(vanilla)"], label: "n = 1" }
     ],
-    teacherExplanation: "Each test sets a different n so range(n) matches the order size.",
-    commonMistakes: ["Quoting n", "Hardcoding range(3)"],
-    studentReflection: "I can loop a variable number of times."
+    teacherExplanation: "Fill-in-the-blank: student writes only the missing 'for i' part of the loop header.",
+    commonMistakes: ["Writing 'for' but not 'in'", "Adding colon when not needed yet"],
+    studentReflection: "I can write a for loop header that uses a variable."
   },
+  /* Ex 10: Fill in the blank — topping function argument */
   {
     id: 10,
     tier: "basic",
-    title: "Exercise 10: Topping After the Loop",
-    storyProblem: "Loop range(2) serving vanilla, then add sprinkles with topping(\"sprinkles\") after the loop.",
-    concept: "Commands after a loop",
+    title: "Exercise 10: Fill In — Loop Then Topping",
+    storyProblem: "The loop is done. Fill in the topping command after it — the flavor goes in quotes!",
+    concept: "Fill in the blank — topping()",
     learnFirst: {
-      problem: "Repeat scoops, then add one topping.",
-      knownInfo: "Un-indented lines run once after the loop.",
-      pythonQuestion: "Where does topping go?",
-      whyPath: "After the loop, at the left edge.",
-      action: "Loop 2 vanilla, then topping(\"sprinkles\").",
-      learned: "Mix repeated and single commands."
+      problem: "The loop serves scoops, then one topping runs once.",
+      knownInfo: "topping() needs the topping name in quotes.",
+      pythonQuestion: "What goes inside topping(\"___\")?",
+      whyPath: "After the loop at the left edge.",
+      action: "Fill in \"sprinkles\" inside the topping() brackets.",
+      learned: "topping() adds a finish after the loop."
     },
     vocabulary: [{ term: "topping()", meaning: "Adds a topping to the sundae." }],
     hints: [
-      "Concept Clue: topping() is not indented.",
+      "Concept Clue: topping() goes after the loop, at the left edge.",
       "Structure Guide:\nfor i in range(2):\n    scoop(\"vanilla\")\ntopping(\"sprinkles\")",
-      "Guided Correction: Put topping at the left edge after the loop."
+      "Guided Correction: Write \"sprinkles\" inside the topping() brackets, in quotes."
     ],
-    starterCode: 'for i in range(2):\n    scoop("vanilla")',
+    starterCode: 'for i in range(2):\n    scoop("vanilla")\ntopping("___")',
     solution: 'for i in range(2):\n    scoop("vanilla")\ntopping("sprinkles")',
     variables: [],
     base: {},
     tests: [{ environment: {}, want: ["scoop(vanilla)", "scoop(vanilla)", "topping(sprinkles)"], label: "2 scoops + sprinkles" }],
-    teacherExplanation: "Distinguish loop body from the command after the loop.",
-    commonMistakes: ["Indenting topping", "Wrong order"],
-    studentReflection: "I can add a single topping after repeated scoops."
+    teacherExplanation: "Fill-in-the-blank: only 'sprinkles' is missing from the topping.",
+    commonMistakes: ["Forgetting quotes", "Misspelling sprinkles"],
+    studentReflection: "I can finish a loop with a topping command."
   },
 
   /* ============================ DEBUG (11–15) ========================== */
