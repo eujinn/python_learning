@@ -33,7 +33,7 @@ export const LESSONS = [
     hints: [
       "Concept Clue: scoop() needs the flavor in quotes.",
       "Structure Guide:\nscoop(\"___\")",
-      "Guided Correction: Write scoop(\"vanilla\")."
+      "Guided Correction: The command name is scoop and the flavor goes in quotes."
     ],
     starterCode: '# Serve one vanilla scoop:\n',
     solution: 'scoop("vanilla")',
@@ -60,8 +60,8 @@ export const LESSONS = [
     },
     vocabulary: [{ term: "condition", meaning: "The True/False question after if." }],
     hints: [
-      "Concept Clue: Check order == \"mango\".",
-      "Structure Guide:\nif order == \"mango\":\n    scoop(\"mango\")\nelse:\n    scoop(\"vanilla\")",
+      "Concept Clue: Check what the order box contains to decide the branch.",
+      "Structure Guide:\nif condition: branch1\nelse: branch2 — fill the condition and scoops",
       "Guided Correction: Keep the else branch for everything else."
     ],
     starterCode: '# Mango if ordered, otherwise vanilla:\n',
@@ -93,7 +93,7 @@ export const LESSONS = [
     vocabulary: [{ term: "elif", meaning: "Another question after if." }],
     hints: [
       "Concept Clue: Check vanilla, then chocolate, then else strawberry.",
-      "Structure Guide:\nif order == \"vanilla\":\n    scoop(\"vanilla\")\nelif order == \"chocolate\":\n    scoop(\"chocolate\")\nelse:\n    scoop(\"strawberry\")",
+      "Structure Guide:\nif first: ...\nelif second: ...\nelse: ... — three branches, one per flavor",
       "Guided Correction: Put elif before else."
     ],
     starterCode: '# Three flavors with if/elif/else:\n',
@@ -126,7 +126,7 @@ export const LESSONS = [
     vocabulary: [{ term: "topping()", meaning: "Adds a topping to the bowl." }],
     hints: [
       "Concept Clue: Under if, indent scoop() and topping() one after the other.",
-      "Structure Guide:\nif order == \"vanilla\":\n    scoop(\"vanilla\")\n    topping(\"sprinkles\")\nelse:\n    scoop(order)",
+      "Structure Guide:\nif condition:\n    indent two commands (scoop then topping)\nelse:\n    indent one command (scoop only)",
       "Guided Correction: scoop() and topping() must both be indented under if."
     ],
     starterCode: '# Serve with sprinkles on vanilla:\n',
@@ -165,7 +165,7 @@ export const LESSONS = [
     hints: [
       "Concept Clue: scoop() needs the flavor inside its brackets, in quotes.",
       "Structure Guide:\nscoop(\"___\")",
-      "Guided Correction: Write scoop(\"vanilla\")."
+      "Guided Correction: The command name is scoop and the flavor goes in quotes."
     ],
     starterCode: '# Serve one vanilla scoop:\n',
     solution: 'scoop("vanilla")',
@@ -193,9 +193,9 @@ export const LESSONS = [
     },
     vocabulary: [{ term: "range(3)", meaning: "Repeats the block 3 times." }],
     hints: [
-      "Concept Clue: range(3) means repeat 3 times. The blank needs the number 3.",
-      "Structure Guide:\nfor i in range(3):\n    scoop(\"vanilla\")",
-      "Guided Correction: Replace ___ with 3."
+      "Concept Clue: range(...) needs a number that matches how many times Bear wants.",
+      "Structure Guide:\nfor i in range(___):\n    scoop(\"vanilla\") — fill the blank with the right count",
+      "Guided Correction: Count Bear's order and put that number in range()."
     ],
     starterCode: '# Serve 3 vanilla scoops:\nfor i in range(___):\n    scoop("vanilla")',
     solution: 'for i in range(3):\n    scoop("vanilla")',
@@ -224,8 +224,8 @@ export const LESSONS = [
     vocabulary: [{ term: "indentation", meaning: "Spaces at the start of a line show block membership." }],
     hints: [
       "Concept Clue: The strawberry line has spaces before it — those put it inside the loop.",
-      "Structure Guide:\nfor i in range(3):\n    scoop(\"vanilla\")\nscoop(\"strawberry\")",
-      "Guided Correction: Delete the spaces before scoop(\"strawberry\") so it is at the left edge."
+      "Structure Guide:\nThe for loop and vanilla scoop are correct — look at the strawberry line's indentation.",
+      "Guided Correction: Only the loop body repeats — move the strawberry line to the left edge."
     ],
     starterCode: '# Bug: strawberry is inside the loop\nfor i in range(3):\n    scoop("vanilla")\n    scoop("strawberry")',
     solution: 'for i in range(3):\n    scoop("vanilla")\nscoop("strawberry")',
@@ -253,9 +253,9 @@ export const LESSONS = [
     },
     vocabulary: [{ term: "variable", meaning: "A named box holding a value." }],
     hints: [
-      "Concept Clue: Start with flavor = \"mango\", then write the loop, then indent scoop(flavor).",
-      "Structure Guide:\nflavor = \"mango\"\nfor i in range(2):\n    scoop(flavor)",
-      "Guided Correction: scoop(flavor) has NO quotes around flavor."
+      "Concept Clue: Think about the steps: assign a variable, write the loop, then indent the scoop.",
+      "Structure Guide:\n# Step 1: assign the flavor\n# Step 2: write the loop header\n# Step 3: indent scoop(variable) inside",
+      "Guided Correction: scoop(variable) has NO quotes around the variable name."
     ],
     starterCode: '# Your turn: use a variable and a loop to serve 2 mango scoops\n',
     solution: 'flavor = "mango"\nfor i in range(2):\n    scoop(flavor)',
@@ -283,9 +283,9 @@ export const LESSONS = [
     },
     vocabulary: [{ term: "range(n)", meaning: "Repeats n times." }],
     hints: [
-      "Concept Clue: The loop header needs 'for i in range(n):' — only the beginning is missing.",
-      "Structure Guide:\nfor i in range(n):\n    scoop(\"vanilla\")",
-      "Guided Correction: Replace ___ with 'for i'."
+      "Concept Clue: The loop header has three parts: the keyword, the variable, and 'in range(n):'.",
+      "Structure Guide:\n___ in range(n):\n    scoop(\"vanilla\") — fill the blank with the keyword and loop variable",
+      "Guided Correction: Start with the keyword 'for' then pick a loop variable name like i or count."
     ],
     starterCode: '# n = how many scoops?\n___ in range(n):\n    scoop("vanilla")',
     solution: 'for i in range(n):\n    scoop("vanilla")',
@@ -318,8 +318,8 @@ export const LESSONS = [
     vocabulary: [{ term: "topping()", meaning: "Adds a topping to the sundae." }],
     hints: [
       "Concept Clue: topping() goes after the loop, at the left edge.",
-      "Structure Guide:\nfor i in range(2):\n    scoop(\"vanilla\")\ntopping(\"sprinkles\")",
-      "Guided Correction: Write \"sprinkles\" inside the topping() brackets, in quotes."
+      "Structure Guide:\nThe loop is correct — add the topping command at the left edge after it.",
+      "Guided Correction: topping() needs the topping name in quotes — what topping does the story say?"
     ],
     starterCode: 'for i in range(2):\n    scoop("vanilla")\ntopping("___")',
     solution: 'for i in range(2):\n    scoop("vanilla")\ntopping("sprinkles")',
@@ -348,8 +348,8 @@ export const LESSONS = [
     },
     vocabulary: [{ term: ":", meaning: "Starts the indented block." }],
     hints: [
-      "Concept Clue: Add a colon after range(3).",
-      "Structure Guide:\nfor i in range(3):\n    scoop(\"vanilla\")",
+      "Concept Clue: Every for line needs a colon at the end to open the block.",
+      "Structure Guide:\nfor i in range(3)___ — what symbol is missing at the end?",
       "Guided Correction: Add : at the end of the for line."
     ],
     starterCode: '# Bug: missing colon\nfor i in range(3)\n    scoop("vanilla")',
@@ -378,7 +378,7 @@ export const LESSONS = [
     vocabulary: [{ term: "indent", meaning: "Spaces at line start that show block membership." }],
     hints: [
       "Concept Clue: scoop must be inside the loop.",
-      "Structure Guide:\nfor i in range(3):\n    scoop(\"vanilla\")",
+      "Structure Guide:\nThe for line is correct — the scoop needs to be indented under it.",
       "Guided Correction: Add 4 spaces before scoop."
     ],
     starterCode: '# Bug: scoop is outside the loop\nfor i in range(3):\nscoop("vanilla")',
@@ -406,9 +406,9 @@ export const LESSONS = [
     },
     vocabulary: [{ term: "range(3)", meaning: "Repeat 3 times." }],
     hints: [
-      "Concept Clue: Bear wants 3, so range needs 3.",
-      "Structure Guide:\nfor i in range(3):\n    scoop(\"vanilla\")",
-      "Guided Correction: Change 2 to 3."
+      "Concept Clue: Bear wants more scoops than range(2) gives — match the count.",
+      "Structure Guide:\nfor i in range(___):\n    scoop(\"vanilla\") — change the number to match the order.",
+      "Guided Correction: The number in range() should match how many scoops Bear ordered."
     ],
     starterCode: '# Bug: only 2 scoops\nfor i in range(2):\n    scoop("vanilla")',
     solution: 'for i in range(3):\n    scoop("vanilla")',
@@ -436,7 +436,7 @@ export const LESSONS = [
     vocabulary: [{ term: "variable", meaning: "A named box holding a value." }],
     hints: [
       "Concept Clue: Remove the quotes around flavor.",
-      "Structure Guide:\nflavor = \"mango\"\nfor i in range(2):\n    scoop(flavor)",
+      "Structure Guide:\nKeep the variable assignment — just remove quotes from scoop().",
       "Guided Correction: scoop(flavor), not scoop(\"flavor\")."
     ],
     starterCode: '# Bug: quoted variable\nflavor = "mango"\nfor i in range(2):\n    scoop("flavor")',
@@ -465,7 +465,7 @@ export const LESSONS = [
     vocabulary: [{ term: "in", meaning: "The keyword linking the loop variable to range or a list." }],
     hints: [
       "Concept Clue: The keyword is 'in'.",
-      "Structure Guide:\nfor i in range(3):\n    scoop(\"vanilla\")",
+      "Structure Guide:\nfor i ___ range(3): — fix the wrong keyword between i and range.",
       "Guided Correction: Change on to in."
     ],
     starterCode: '# Bug: wrong keyword\nfor i on range(3):\n    scoop("vanilla")',
@@ -495,8 +495,8 @@ export const LESSONS = [
     },
     vocabulary: [{ term: "range(5)", meaning: "Repeat 5 times." }],
     hints: [
-      "Concept Clue: range(5) for five scoops.",
-      "Structure Guide:\nfor i in range(5):\n    scoop(\"chocolate\")",
+      "Concept Clue: Match the range count to the number of scoops.",
+      "Structure Guide:\nfor ... in range(___): with scoop(...) indented — fill the count and flavor.",
       "Guided Correction: Indent the scoop."
     ],
     starterCode: '# Your turn: 5 chocolate scoops\n',
@@ -525,7 +525,7 @@ export const LESSONS = [
     vocabulary: [{ term: "variable", meaning: "A named box holding a value." }],
     hints: [
       "Concept Clue: range(count) and scoop(flavor).",
-      "Structure Guide:\nflavor = \"strawberry\"\ncount = 4\nfor i in range(count):\n    scoop(flavor)",
+      "Structure Guide:\nAssign flavor and count, then for ... in range(count): with scoop(flavor) indented.",
       "Guided Correction: No quotes around count or flavor."
     ],
     starterCode: '# Your turn: 4 strawberry scoops\n',
@@ -554,7 +554,7 @@ export const LESSONS = [
     vocabulary: [{ term: "sauce()", meaning: "Pours sauce over the sundae." }],
     hints: [
       "Concept Clue: sauce is not indented.",
-      "Structure Guide:\nfor i in range(3):\n    scoop(\"vanilla\")\nsauce(\"chocolate\")",
+      "Structure Guide:\nfor ... in range(3): with scoop(\"vanilla\") indented, then sauce(...) at left edge.",
       "Guided Correction: Put sauce at the left edge."
     ],
     starterCode: '# Your turn: 3 vanilla scoops, then chocolate sauce\n',
