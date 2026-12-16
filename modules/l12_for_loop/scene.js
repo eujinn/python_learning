@@ -443,16 +443,16 @@ export async function play(name, { setBubble, out } = {}) {
   const a = out === undefined || out === null ? "" : String(out);
   const bs = setBubble || (t => { const b = $("#bubble"); if (b) b.textContent = t; });
   if (name == "scoop") {
-    bs("🍨 scoop(" + a + ")!");
+    bs("scoop(" + a + ")!");
     setBearMood("happy");
     if (bowl) bowl.appendChild(scoopSVG(a));
     await sleep(750);
   } else if (name == "sauce") {
-    bs("🍫 sauce(" + a + ")!");
+    bs("sauce(" + a + ")!");
     if (bowl) bowl.appendChild(sauceSVG(a));
     await sleep(800);
   } else {
-    bs("✨ topping(" + a + ")!");
+    bs("topping(" + a + ")!");
     if (bowl) bowl.appendChild(toppingEl(a));
     await sleep(600);
   }
