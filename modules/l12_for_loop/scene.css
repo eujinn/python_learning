@@ -232,9 +232,6 @@ html, body { font-size: var(--fs-body); }
 }
 
 #bubble {
-  background: #fff;
-  border: 2.5px solid var(--ink-main);
-  border-radius: 16px;
   padding: 6px 10px;
   font-weight: 700;
   color: var(--ink-main);
@@ -243,8 +240,6 @@ html, body { font-size: var(--fs-body); }
   align-items: center;
   justify-content: center;
   text-align: center;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
-  transition: transform 0.2s, background 0.2s;
   width: 100%;
 }
 
