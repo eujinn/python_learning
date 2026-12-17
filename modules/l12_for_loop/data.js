@@ -143,38 +143,38 @@ export const LESSONS = [
   },
 
   /* ============================ BASIC (5–10) =========================== */
-  /* Ex 5: Guided typing — scoop() with argument */
+  /* Ex 5: Free type — 5 repetitions (lead-in to for loop) */
   {
     id: 5,
     tier: "basic",
-    title: "Exercise 5: Two Vanilla Scoops",
-    storyProblem: "Bear wants two scoops of vanilla — write the scoop command twice, once per line. Each scoop needs the flavor in quotes.",
-    concept: "Repeating a command",
+    title: "Exercise 5: Five Vanilla Scoops",
+    storyProblem: "Bear wants five scoops of vanilla. Write the scoop command five times, once per line. This is a lot of typing — remember what comes next!",
+    concept: "Repeating a command many times",
     learnFirst: {
-      problem: "Bear wants two scoops of vanilla, not just one.",
+      problem: "Bear wants five scoops of vanilla, one per line.",
       knownInfo: "scoop(...) needs the flavor inside its brackets.",
-      pythonQuestion: "How many times do you need to write the scoop command?",
-      whyPath: "Python runs each line top to bottom, one scoop per line.",
-      action: "Write the scoop command twice — one on each line.",
-      learned: "Repeating a command on its own line runs it multiple times."
+      pythonQuestion: "How many lines do you need for five scoops?",
+      whyPath: "Python runs each line top to bottom.",
+      action: "Write scoop(\"vanilla\") five times, one on each line.",
+      learned: "Writing the same command repeatedly is tiring — loops help!"
     },
     vocabulary: [
       { term: "scoop()", meaning: "Serves a scoop into the bowl." },
-      { term: "repeat", meaning: "Write the same command again to run it more than once." }
+      { term: "repeat", meaning: "Running the same command more than once." }
     ],
     hints: [
-      "Concept Clue: Two scoops means writing the command two times.",
-      "Structure Guide:\nWrite scoop(\"vanilla\") on one line, then the same again on the next line.",
-      "Guided Correction: Both lines should be identical — scoop(\"vanilla\") on each."
+      "Concept Clue: Five scoops means writing the command five times.",
+      "Structure Guide:\nCopy-paste the same line four more times.",
+      "Guided Correction: Every line should be exactly the same — scoop(\"vanilla\")."
     ],
-    starterCode: '# Serve two vanilla scoops:\n',
-    solution: 'scoop("vanilla")\nscoop("vanilla")',
+    starterCode: '# Serve five vanilla scoops:\n',
+    solution: 'scoop("vanilla")\nscoop("vanilla")\nscoop("vanilla")\nscoop("vanilla")\nscoop("vanilla")',
     variables: [],
     base: {},
-    tests: [{ environment: {}, want: ["scoop(vanilla)", "scoop(vanilla)"], label: "two vanilla scoops" }],
-    teacherExplanation: "Introduce repetition: write the command twice for two scoops.",
-    commonMistakes: ["Writing scoop vanilla", "Forgetting quotes", "Writing only one line"],
-    studentReflection: "I can repeat a command to run it more than once."
+    tests: [{ environment: {}, want: ["scoop(vanilla)", "scoop(vanilla)", "scoop(vanilla)", "scoop(vanilla)", "scoop(vanilla)"], label: "five vanilla scoops" }],
+    teacherExplanation: "Repetition by hand — five identical lines. Sets up the need for a loop.",
+    commonMistakes: ["Forgetting quotes", "Writing wrong count", "Typo on one line"],
+    studentReflection: "Writing the same line many times is repetitive — loops make this easier."
   },
   /* Ex 6: Fill in the blank — range count */
   {
