@@ -194,6 +194,10 @@
     </div>
     <div class="t-out" id="teacherOut" hidden></div>
 
+    <div class="t-actions" style="margin-top:12px;border-top:2px solid var(--border-line);padding-top:12px">
+      <button class="t-act" id="lockdownBtn" style="background:var(--danger);color:#fff">🔒 Lock student screens</button>
+    </div>
+
     <!-- Guided Typing control: choose which exercises get the typing guide -->
     <div class="tg-teacher-panel" id="tgTeacherPanel">
       <b>6. Guided Typing — choose exercises for this module</b>
@@ -205,6 +209,14 @@
       </div>
       <div class="tg-apply-msg" id="tgApplyMsg"></div>
     </div>
+  </div>
+</div>
+
+<div id="lockdownOverlay" hidden>
+  <div id="lockdownInner">
+    <div id="lockdownIcon">👩‍🏫</div>
+    <div id="lockdownTitle">Pause</div>
+    <div id="lockdownMsg">Please look up at the teacher and pay attention to the class.</div>
   </div>
 </div>
 
