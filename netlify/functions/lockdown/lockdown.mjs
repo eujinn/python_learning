@@ -1,17 +1,12 @@
-// Netlify Function: lockdown toggle
-// Uses Netlify Blobs (built-in, no extra config) to persist state.
+// Netlify Function: lockdown toggle (no external deps)
 // GET /api/lockdown → { locked: true|false }
 // POST /api/lockdown with { locked: true|false } → updates state
 
-import { getStore } from "@netlify/blobs";
+// In-memory store (ephemeral, resets on function cold start — fine for classrooms)
+const state = { locked: false };
 
-export default async (req, context) => {
-  const store = getStore("lockdown");
-  const key = "state";
-
+export default async (req) => {
   if (req.method === "GET") {
-    const raw = await store.get(key);
-    const state = raw ? JSON.parse(raw) : { locked: false };
     return new Response(JSON.stringify(state), {
       headers: { "content-type": "application/json" }
     });
@@ -20,9 +15,8 @@ export default async (req, context) => {
   if (req.method === "POST") {
     try {
       const body = await req.json();
-      const locked = !!body.locked;
-      await store.set(key, JSON.stringify({ locked }));
-      return new Response(JSON.stringify({ locked }), {
+      state.locked = !!body.locked;
+      return new Response(JSON.stringify(state), {
         headers: { "content-type": "application/json" }
       });
     } catch (e) {
