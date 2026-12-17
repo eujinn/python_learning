@@ -298,6 +298,15 @@ export function initLockdown() {
   window.addEventListener("storage", e => {
     if (e.key === "plp_lockdown") fetchLockState();
   });
+  // Emergency reset via URL param: ?unlock
+  const params = new URLSearchParams(window.location.search);
+  if (params.has("unlock")) {
+    fetch(LOCKDOWN_API, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ locked: false })
+    }).catch(() => {});
+  }
 }
 
 export async function toggleLockdown(btn) {
