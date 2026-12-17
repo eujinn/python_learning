@@ -165,3 +165,40 @@
 .teacher-panel-box .t-actions {
   gap: 6px;
 }
+
+/* Lockdown overlay — blocks all interaction */
+#lockdownOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lockdown-fade 0.3s ease;
+}
+#lockdownOverlay[hidden] { display: none; }
+#lockdownInner {
+  text-align: center;
+  color: #fff;
+  max-width: 400px;
+  padding: 24px;
+}
+#lockdownIcon {
+  font-size: 4rem;
+  margin-bottom: 12px;
+}
+#lockdownTitle {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+#lockdownMsg {
+  font-size: 1.1rem;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+@keyframes lockdown-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
