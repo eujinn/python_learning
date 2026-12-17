@@ -147,34 +147,34 @@ export const LESSONS = [
   {
     id: 5,
     tier: "basic",
-    title: "Exercise 5: Serve a Scoop",
-    storyProblem: "Bear wants one scoop of vanilla. What command serves a scoop? The flavor name goes inside quotes in the parentheses.",
-    concept: "Calling a Command with an Argument",
+    title: "Exercise 5: Two Vanilla Scoops",
+    storyProblem: "Bear wants two scoops of vanilla — write the scoop command twice, once per line. Each scoop needs the flavor in quotes.",
+    concept: "Repeating a command",
     learnFirst: {
-      problem: "The bowl is empty and Bear wants one vanilla scoop.",
+      problem: "Bear wants two scoops of vanilla, not just one.",
       knownInfo: "scoop(...) needs the flavor inside its brackets.",
-      pythonQuestion: "No question needed — tell Python which command and flavor.",
-      whyPath: "Python runs your line top to bottom.",
-      action: "Write the command that drops one vanilla scoop into the bowl.",
-      learned: "Text arguments go inside quotes."
+      pythonQuestion: "How many times do you need to write the scoop command?",
+      whyPath: "Python runs each line top to bottom, one scoop per line.",
+      action: "Write the scoop command twice — one on each line.",
+      learned: "Repeating a command on its own line runs it multiple times."
     },
     vocabulary: [
       { term: "scoop()", meaning: "Serves a scoop into the bowl." },
-      { term: "Argument", meaning: "The value inside the brackets." }
+      { term: "repeat", meaning: "Write the same command again to run it more than once." }
     ],
     hints: [
-      "Concept Clue: scoop() needs the flavor inside its brackets, in quotes.",
-      "Structure Guide:\nscoop(\"___\")",
-      "Guided Correction: The command name is scoop and the flavor goes in quotes."
+      "Concept Clue: Two scoops means writing the command two times.",
+      "Structure Guide:\nWrite scoop(\"vanilla\") on one line, then the same again on the next line.",
+      "Guided Correction: Both lines should be identical — scoop(\"vanilla\") on each."
     ],
-    starterCode: '# Serve one vanilla scoop:\n',
-    solution: 'scoop("vanilla")',
+    starterCode: '# Serve two vanilla scoops:\n',
+    solution: 'scoop("vanilla")\nscoop("vanilla")',
     variables: [],
     base: {},
-    tests: [{ environment: {}, want: ["scoop(vanilla)"], label: "one vanilla scoop" }],
-    teacherExplanation: "Introduce commands with arguments; strings need quotes.",
-    commonMistakes: ["Writing scoop vanilla", "Forgetting quotes"],
-    studentReflection: "I can call a command with a text argument."
+    tests: [{ environment: {}, want: ["scoop(vanilla)", "scoop(vanilla)"], label: "two vanilla scoops" }],
+    teacherExplanation: "Introduce repetition: write the command twice for two scoops.",
+    commonMistakes: ["Writing scoop vanilla", "Forgetting quotes", "Writing only one line"],
+    studentReflection: "I can repeat a command to run it more than once."
   },
   /* Ex 6: Fill in the blank — range count */
   {
