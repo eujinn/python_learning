@@ -40,9 +40,10 @@ else:
 
 
 ===============================================
-Exercise 5: Exercise 5: Serve a Scoop
+Exercise 5: Exercise 5: Two Vanilla Scoops
 -----------------------------------------------
 
+scoop("vanilla")
 scoop("vanilla")
 
 
