@@ -266,39 +266,37 @@ export const LESSONS = [
     commonMistakes: ["Forgetting to assign flavor", "Quoting the variable", "Missing colon"],
     studentReflection: "I can write a loop with a variable from scratch."
   },
-  /* Ex 9: Fill in the blank — loop header */
+  /* Ex 9: Fill in the blank — the variable name */
   {
     id: 9,
     tier: "basic",
     title: "Exercise 9: Fill in the Loop Header",
-    storyProblem: "Bear tells you n (a number). The scoop line is done — write the missing part of the loop header so it repeats n times.",
-    concept: "Fill in the blank — range(n)",
+    storyProblem: "The loop body scoop(\"vanilla\") is done. Write the missing loop header so the loop repeats 3 times: fill in the keyword and variable name.",
+    concept: "Fill in the blank — loop header",
     learnFirst: {
       problem: "The loop header is missing — only the scoop line is given.",
-      knownInfo: "range(n) repeats n times.",
-      pythonQuestion: "What goes in the blank so the loop uses n?",
-      whyPath: "range(n) reads the number in n.",
-      action: "Fill in the missing keyword and variable name to complete the loop header.",
-      learned: "range(n) lets the loop count change with the customer."
+      knownInfo: "A for loop header has: keyword, variable name, in range(count):.",
+      pythonQuestion: "What keyword starts a loop? What comes after it?",
+      whyPath: "for i in range(3): starts a loop that runs 3 times.",
+      action: "Fill in the missing keyword and variable name to complete the header.",
+      learned: "Every for loop starts with 'for' followed by a variable name."
     },
-    vocabulary: [{ term: "range(n)", meaning: "Repeats n times." }],
+    vocabulary: [{ term: "for", meaning: "Starts a for loop." }],
     hints: [
-      "Concept Clue: The loop header has three parts: the keyword, the variable, and 'in range(n):'.",
-      "Structure Guide:\n___ in range(n):\n    scoop(\"vanilla\") — fill the blank with the keyword and loop variable",
-      "Guided Correction: Start with the keyword 'for' then pick a loop variable name like i or count."
+      "Concept Clue: The loop header starts with 'for' then a variable name like 'i'.",
+      "Structure Guide:\n___ in range(3):\n    scoop(\"vanilla\") — fill the blank with the keyword and loop variable",
+      "Guided Correction: Start with 'for' then pick a variable name like i or count."
     ],
-    starterCode: '# n = how many scoops?\n___ in range(n):\n    scoop("vanilla")',
-    solution: 'for i in range(n):\n    scoop("vanilla")',
-    variables: ["n"],
+    starterCode: '___ in range(3):\n    scoop("vanilla")',
+    solution: 'for i in range(3):\n    scoop("vanilla")',
+    variables: [],
     base: {},
     tests: [
-      { environment: { n: 2 }, want: ["scoop(vanilla)", "scoop(vanilla)"], label: "n = 2" },
-      { environment: { n: 4 }, want: ["scoop(vanilla)", "scoop(vanilla)", "scoop(vanilla)", "scoop(vanilla)"], label: "n = 4" },
-      { environment: { n: 1 }, want: ["scoop(vanilla)"], label: "n = 1" }
+      { environment: {}, want: ["scoop(vanilla)", "scoop(vanilla)", "scoop(vanilla)"], label: "3 vanilla scoops" }
     ],
-    teacherExplanation: "Fill-in-the-blank: student writes only the missing 'for i' part of the loop header.",
-    commonMistakes: ["Writing 'for' but not 'in'", "Adding colon when not needed yet"],
-    studentReflection: "I can write a for loop header that uses a variable."
+    teacherExplanation: "Fill-in-the-blank: student writes only 'for i' — the rest is provided.",
+    commonMistakes: ["Writing 'for' but not 'in'", "Adding colon in the blank instead of after range(3)"],
+    studentReflection: "I can write the start of a for loop."
   },
   /* Ex 10: Fill in the blank — topping function argument */
   {
