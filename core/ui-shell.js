@@ -82,9 +82,11 @@ const els = {
   view: document.getElementById("view"),
   expl: document.getElementById("expl"),
   stepbar: document.getElementById("stepbar"),
-  step: document.getElementById("step"),
-  skip: document.getElementById("skip"),
-  edit: document.getElementById("edit"),
+step: document.getElementById("step"),
+   skip: document.getElementById("skip"),
+   edit: document.getElementById("edit"),
+   stepProgressTrack: document.getElementById("stepProgressTrack"),
+   stepProgressFill: document.getElementById("stepProgressFill"),
   vars: document.getElementById("vars"),
   res: document.getElementById("res"),
   aphorismOverlay: document.getElementById("aphorismOverlay"),
@@ -231,6 +233,7 @@ function exitStep() {
   els.stepbar.hidden = true;
   els.run.hidden = false;
   els.expl.textContent = "Press Run to watch your code, one step at a time.";
+  if (els.stepProgressFill) els.stepProgressFill.style.width = "0%";
 }
 
 function run() {
@@ -287,16 +290,25 @@ function run() {
   target.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+function updateStepProgress() {
+  if (!st.S || st.S.totalEvents <= 0) return;
+  const p = st.S.totalEvents > 0 ? Math.min(100, Math.round((st.S.currentStep / st.S.totalEvents) * 100)) : 0;
+  if (els.stepProgressFill) els.stepProgressFill.style.width = p + "%";
+}
+
 function intro() {
   const t = st.S.T[st.S.si];
   st.S.ei = -1;
   st.S.testDone = false;
+  st.S.currentStep = st.S.currentStep || 0;
+  if (!st.S.totalEvents) { st.S.totalEvents = st.S.T.reduce((a, x) => a + x.ev.length, 0); }
   hl(0);
   if (st.api.render) st.api.render(t.env0);
   if (st.api.reset) st.api.reset();
   setBubble("");
   els.expl.textContent = "Test " + (st.S.si + 1) + " of " + st.S.T.length + ": " + t.lab + ". Press Next step to see what your code does.";
   els.step.textContent = "Next step ▶";
+  updateStepProgress();
 }
 
 function addRow(i) {
@@ -367,6 +379,8 @@ async function step() {
   const t = st.S.T[st.S.si], e = t.ev[++st.S.ei], X = els.expl;
   st.running = true;
   els.step.disabled = true;
+  st.S.currentStep = (st.S.currentStep || 0) + 1;
+  updateStepProgress();
   hl(e.n);
   const labels = st.moduleInfo.labels || {};
 
