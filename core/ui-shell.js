@@ -19,7 +19,7 @@ import {
 import {
   verifyTeacherPassword, setTeacherMode, renderTeacherSolution, renderTeacherNotes,
   demonstrateStepExecution, renderExpectedTestResults, resetStudentView, isTeacherActive,
-  isGuidedExercise, renderGuidedTypingPanel, initLockdown, toggleLockdown
+  isGuidedExercise, renderGuidedTypingPanel
 } from "./teacher.js";
 
 /* ---- DOM elements ----------------------------------------------------- */
@@ -82,11 +82,9 @@ const els = {
   view: document.getElementById("view"),
   expl: document.getElementById("expl"),
   stepbar: document.getElementById("stepbar"),
-step: document.getElementById("step"),
-   skip: document.getElementById("skip"),
-   edit: document.getElementById("edit"),
-   stepProgressTrack: document.getElementById("stepProgressTrack"),
-   stepProgressFill: document.getElementById("stepProgressFill"),
+  step: document.getElementById("step"),
+  skip: document.getElementById("skip"),
+  edit: document.getElementById("edit"),
   vars: document.getElementById("vars"),
   res: document.getElementById("res"),
   aphorismOverlay: document.getElementById("aphorismOverlay"),
@@ -98,8 +96,7 @@ step: document.getElementById("step"),
   skillList: document.getElementById("skillList"),
   badgeGrid: document.getElementById("badgeGrid"),
   nextSkillBanner: document.getElementById("nextSkillBanner"),
-  issueBtn: document.getElementById("issueBtn"),
-   lockdownBtn: document.getElementById("lockdownBtn")
+  issueBtn: document.getElementById("issueBtn")
 };
 
 /* ---- Shared runner state --------------------------------------------- */
@@ -137,11 +134,7 @@ function ins(t) {
   ta.focus();
   if (getGuidedMode()) updateTypingUI();
 }
-ta.addEventListener("input", () => {
-  renderGutter(); hideAphorism();
-  if (getGuidedMode()) { updateTypingUI(); }
-  else if (st.moduleInfo) { try { localStorage.setItem("plp_" + st.moduleInfo.id + "_code_" + st.cur, els.code.value); } catch {} }
-});
+ta.addEventListener("input", () => { renderGutter(); hideAphorism(); if (getGuidedMode()) updateTypingUI(); });
 ta.addEventListener("paste", e => {
   if (getGuidedMode()) {
     e.preventDefault();
@@ -234,7 +227,6 @@ function exitStep() {
   els.stepbar.hidden = true;
   els.run.hidden = false;
   els.expl.textContent = "Press Run to watch your code, one step at a time.";
-  if (els.stepProgressFill) els.stepProgressFill.style.width = "0%";
 }
 
 function run() {
@@ -248,7 +240,7 @@ function run() {
   try {
     prog = parse(els.code.value, L.names, st.moduleInfo.commands || [], st.moduleInfo.allowedSyntax || []);
   } catch (e) {
-    if (e instanceof PyErr) { msg("🐞 " + e.message, "bad"); playSound("assets/incorrect.mp3"); showAphorism(); return; }
+    if (e instanceof PyErr) { msg("🐞 " + e.message, "bad"); showAphorism(); return; }
     throw e;
   }
   const T = [];
@@ -259,7 +251,7 @@ function run() {
     const env = Object.assign({}, env0), ev = [];
     const ctx = { gates: st.moduleInfo.allowedSyntax || [], commands: st.moduleInfo.commands || [], stdout: [], inputs: testInputs };
     try { tr(prog, env, ev, ctx); }
-    catch (e) { msg("🐞 Something went wrong inside your spell.", "bad"); playSound("assets/incorrect.mp3"); showAphorism(); return; }
+    catch (e) { msg("🐞 Something went wrong inside your spell.", "bad"); showAphorism(); return; }
     const callEvents = ev.filter(x => x.k == "call");
     const calls = callEvents.map(c => c.f);
     const sigs = callEvents.map(c => c.args && c.args.length ? c.f + "(" + c.args.map(a => a === undefined || a === null ? "None" : String(a)).join(", ") + ")" : c.f + "()");
@@ -291,25 +283,16 @@ function run() {
   target.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-function updateStepProgress() {
-  if (!st.S || st.S.totalEvents <= 0) return;
-  const p = st.S.totalEvents > 0 ? Math.min(100, Math.round((st.S.currentStep / st.S.totalEvents) * 100)) : 0;
-  if (els.stepProgressFill) els.stepProgressFill.style.width = p + "%";
-}
-
 function intro() {
   const t = st.S.T[st.S.si];
   st.S.ei = -1;
   st.S.testDone = false;
-  st.S.currentStep = st.S.currentStep || 0;
-  if (!st.S.totalEvents) { st.S.totalEvents = st.S.T.reduce((a, x) => a + x.ev.length, 0); }
   hl(0);
   if (st.api.render) st.api.render(t.env0);
   if (st.api.reset) st.api.reset();
   setBubble("");
   els.expl.textContent = "Test " + (st.S.si + 1) + " of " + st.S.T.length + ": " + t.lab + ". Press Next step to see what your code does.";
   els.step.textContent = "Next step ▶";
-  updateStepProgress();
 }
 
 function addRow(i) {
@@ -333,13 +316,12 @@ function addRow(i) {
   st.S.rows = i + 1;
 }
 
-function playSound(src, offset) {
+function playSound(src) {
   try {
     const a = document.createElement("audio");
     a.src = src;
-    if (offset) a.currentTime = offset;
-    const p = a.play();
-    if (p) p.catch(() => {});
+    a.volume = 0.5;
+    a.play();
   } catch (_) {}
 }
 
@@ -348,9 +330,8 @@ function finish() {
   exitStep();
   if (L.free) { msg("Change the code and run again.", "info"); return; }
   if (ok) {
-    setTimeout(() => playSound("assets/correct.mp3", 1), 0);
+    setTimeout(() => playSound("assets/correct.mp3.mpeg"), 300);
     st.done.add(st.cur);
-    try { localStorage.setItem("plp_" + st.moduleInfo.id + "_code_" + st.cur, els.code.value); } catch {}
     tabs();
     msg("🎉 Every test passed!", "ok");
     if (st.cur < st.LV.length - 1) els.next.hidden = false;
@@ -359,7 +340,7 @@ function finish() {
     els.reflBox.hidden = false;
     els.reflBox.textContent = `🌟 What you learned: "${st.LESSONS[st.cur].studentReflection}"`;
   } else {
-    playSound("assets/incorrect.mp3");
+    playSound("assets/incorrect.MP3.mpeg");
     msg("Almost! Look at the ❌ lines, fix your code and try again.", "info");
   }
 }
@@ -380,8 +361,6 @@ async function step() {
   const t = st.S.T[st.S.si], e = t.ev[++st.S.ei], X = els.expl;
   st.running = true;
   els.step.disabled = true;
-  st.S.currentStep = (st.S.currentStep || 0) + 1;
-  updateStepProgress();
   hl(e.n);
   const labels = st.moduleInfo.labels || {};
 
@@ -467,9 +446,7 @@ function load(i) {
   els.ex.hidden = true;
   els.peek.hidden = true;
   els.peek.style.display = "none";
-  let saved;
-  try { saved = localStorage.getItem("plp_" + st.moduleInfo.id + "_code_" + i); } catch {}
-  els.code.value = saved || L.start || "";
+  els.code.value = L.start || "";
   renderGutter();
   els.res.innerHTML = "";
   els.next.hidden = true;
@@ -650,7 +627,6 @@ els.tNotesBtn.onclick = () => renderTeacherNotes(els, st);
 els.tDemoBtn.onclick = () => demonstrateStepExecution(els, st);
 els.tTestsBtn.onclick = () => renderExpectedTestResults(els, st, py);
 els.tResetBtn.onclick = () => resetStudentView(els, st, load);
-if (els.lockdownBtn) els.lockdownBtn.onclick = () => toggleLockdown(els.lockdownBtn);
 
 /* Expose runner entry points to teacher module */
 st.exitStep = exitStep;
@@ -660,5 +636,4 @@ st.forceFreeMode = forceFreeMode;
 /* Boot */
 initEditorScrollSync();
 loadAphorisms();
-initLockdown();
 buildPicker();
