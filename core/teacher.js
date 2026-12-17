@@ -283,9 +283,10 @@ async function fetchLockState() {
   try {
     const res = await fetch(LOCKDOWN_API);
     const data = await res.json();
+    console.log("[lockdown] poll:", data);
     toggleOverlay(!!data.locked);
   } catch (e) {
-    // Network error — fall back to localStorage for local dev
+    console.warn("[lockdown] poll failed, fallback localStorage:", e);
     toggleOverlay(localStorage.getItem("plp_lockdown") === "true");
   }
 }
@@ -311,18 +312,22 @@ export function initLockdown() {
 
 export async function toggleLockdown(btn) {
   try {
+    console.log("[lockdown] toggling...");
     const res = await fetch(LOCKDOWN_API);
     const data = await res.json();
+    console.log("[lockdown] GET response:", data);
     const newLocked = !data.locked;
-    await fetch(LOCKDOWN_API, {
+    const postRes = await fetch(LOCKDOWN_API, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ locked: newLocked })
     });
+    const postData = await postRes.json();
+    console.log("[lockdown] POST response:", postData);
     btn.textContent = newLocked ? "🔓 Unlock student screens" : "🔒 Lock student screens";
     toggleOverlay(newLocked);
   } catch (e) {
-    // Network error — fall back to localStorage for local dev
+    console.warn("[lockdown] API failed, using localStorage fallback:", e);
     const current = localStorage.getItem("plp_lockdown") === "true";
     const newLocked = !current;
     localStorage.setItem("plp_lockdown", newLocked ? "true" : "");
