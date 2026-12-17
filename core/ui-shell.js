@@ -19,7 +19,7 @@ import {
 import {
   verifyTeacherPassword, setTeacherMode, renderTeacherSolution, renderTeacherNotes,
   demonstrateStepExecution, renderExpectedTestResults, resetStudentView, isTeacherActive,
-  isGuidedExercise, renderGuidedTypingPanel
+  isGuidedExercise, renderGuidedTypingPanel, initLockdown, toggleLockdown
 } from "./teacher.js";
 
 /* ---- DOM elements ----------------------------------------------------- */
@@ -98,7 +98,9 @@ step: document.getElementById("step"),
   skillList: document.getElementById("skillList"),
   badgeGrid: document.getElementById("badgeGrid"),
   nextSkillBanner: document.getElementById("nextSkillBanner"),
-  issueBtn: document.getElementById("issueBtn")
+  issueBtn: document.getElementById("issueBtn"),
+   lockdownOverlay: document.getElementById("lockdownOverlay"),
+   lockdownBtn: document.getElementById("lockdownBtn")
 };
 
 /* ---- Shared runner state --------------------------------------------- */
@@ -649,6 +651,7 @@ els.tNotesBtn.onclick = () => renderTeacherNotes(els, st);
 els.tDemoBtn.onclick = () => demonstrateStepExecution(els, st);
 els.tTestsBtn.onclick = () => renderExpectedTestResults(els, st, py);
 els.tResetBtn.onclick = () => resetStudentView(els, st, load);
+if (els.lockdownBtn) els.lockdownBtn.onclick = () => toggleLockdown(els.lockdownBtn);
 
 /* Expose runner entry points to teacher module */
 st.exitStep = exitStep;
@@ -658,4 +661,5 @@ st.forceFreeMode = forceFreeMode;
 /* Boot */
 initEditorScrollSync();
 loadAphorisms();
+initLockdown(els);
 buildPicker();
