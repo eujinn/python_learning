@@ -165,6 +165,25 @@
 }
 .sec:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
 
+/* Step progress bar */
+#stepProgressTrack {
+  flex: 1;
+  min-width: 60px;
+  max-width: 120px;
+  height: 6px;
+  background: #d3dae4;
+  border-radius: 3px;
+  margin-left: auto;
+  overflow: hidden;
+}
+#stepProgressFill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  border-radius: 3px;
+  transition: width 0.25s ease;
+}
+
 /* Sensor values + results */
 .vars {
   margin-top: 4px;
