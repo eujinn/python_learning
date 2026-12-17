@@ -191,13 +191,12 @@ export function resetStudentView(els, state, load) {
 export function isTeacherActive() { return teacherModeActive; }
 /* =========================================================================
    GUIDED TYPING SELECTION (teacher-controlled, per module)
-   Recap Ex 1 (0-based 0) and Exercises 5–6 (0-based 4, 5) are enabled by
-   default for every module; teachers can add or remove any exercise from
-   the drawer.
+   Recap Ex 1 (0-based 0) is enabled by default for every module;
+   teachers can add or remove any exercise from the drawer.
    ========================================================================= */
 
 const guidedKey = moduleId => "plp_gt_" + moduleId;
-const DEFAULT_GUIDED = [0, 4, 5];
+const DEFAULT_GUIDED = [0];
 
 export function getGuidedSet(moduleId, lessons) {
   const max = Math.max(0, (lessons || []).length - 1);
