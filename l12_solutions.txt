@@ -40,9 +40,12 @@ else:
 
 
 ===============================================
-Exercise 5: Exercise 5: Two Vanilla Scoops
+Exercise 5: Exercise 5: Five Vanilla Scoops
 -----------------------------------------------
 
+scoop("vanilla")
+scoop("vanilla")
+scoop("vanilla")
 scoop("vanilla")
 scoop("vanilla")
 
