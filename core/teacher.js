@@ -249,3 +249,35 @@ export function renderGuidedTypingPanel(els, state, onApply) {
     if (onApply) onApply();
   };
 }
+
+/* =========================================================================
+   LOCKDOWN — teacher can pause all student browsers
+   Uses localStorage to signal lockdown state across tabs.
+   ========================================================================= */
+
+export function initLockdown(els) {
+  const overlay = els.lockdownOverlay;
+  if (!overlay) return;
+
+  function applyLockdown() {
+    const active = localStorage.getItem("plp_lockdown") === "true";
+    overlay.hidden = !active;
+  }
+
+  window.addEventListener("storage", e => {
+    if (e.key === "plp_lockdown") applyLockdown();
+  });
+
+  applyLockdown();
+}
+
+export function toggleLockdown(btn) {
+  const active = localStorage.getItem("plp_lockdown") === "true";
+  if (active) {
+    localStorage.removeItem("plp_lockdown");
+    btn.textContent = "🔒 Lock student screens";
+  } else {
+    localStorage.setItem("plp_lockdown", "true");
+    btn.textContent = "🔓 Unlock student screens";
+  }
+}
