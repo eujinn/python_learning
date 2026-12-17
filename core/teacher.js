@@ -265,6 +265,20 @@ function toggleOverlay(show) {
   if (overlay) overlay.hidden = !show;
 }
 
+// Teacher escape: double-click overlay when teacher mode active
+document.addEventListener("dblclick", e => {
+  const o = document.getElementById("lockdownOverlay");
+  if (o && !o.hidden && teacherModeActive) {
+    o.hidden = true;
+    // Re-hide after 30s so teacher can unlock
+    setTimeout(() => {
+      if (localStorage.getItem("plp_lockdown") === "true" || document.getElementById("lockdownBtn")?.textContent?.includes("Unlock")) {
+        o.hidden = false;
+      }
+    }, 30000);
+  }
+});
+
 async function fetchLockState() {
   try {
     const res = await fetch(LOCKDOWN_API);
@@ -284,6 +298,15 @@ export function initLockdown() {
   window.addEventListener("storage", e => {
     if (e.key === "plp_lockdown") fetchLockState();
   });
+  // Emergency reset via URL param: ?unlock
+  const params = new URLSearchParams(window.location.search);
+  if (params.has("unlock")) {
+    fetch(LOCKDOWN_API, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ locked: false })
+    }).catch(() => {});
+  }
 }
 
 export async function toggleLockdown(btn) {
