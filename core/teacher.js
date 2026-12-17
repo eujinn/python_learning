@@ -251,33 +251,56 @@ export function renderGuidedTypingPanel(els, state, onApply) {
 }
 
 /* =========================================================================
-   LOCKDOWN — teacher can pause all student browsers
-   Uses localStorage to signal lockdown state across tabs.
+   LOCKDOWN — teacher can pause all student browsers via server-side state.
+   Students poll the Netlify function every 5 seconds for lock state.
    ========================================================================= */
 
-export function initLockdown(els) {
-  const overlay = els.lockdownOverlay;
-  if (!overlay) return;
+const LOCKDOWN_API = "/api/lockdown";
+const POLL_INTERVAL = 5000;
 
-  function applyLockdown() {
-    const active = localStorage.getItem("plp_lockdown") === "true";
-    overlay.hidden = !active;
-  }
+let lockdownPollTimer = null;
 
-  window.addEventListener("storage", e => {
-    if (e.key === "plp_lockdown") applyLockdown();
-  });
-
-  applyLockdown();
+function toggleOverlay(show) {
+  const overlay = document.getElementById("lockdownOverlay");
+  if (overlay) overlay.hidden = !show;
 }
 
-export function toggleLockdown(btn) {
-  const active = localStorage.getItem("plp_lockdown") === "true";
-  if (active) {
-    localStorage.removeItem("plp_lockdown");
-    btn.textContent = "🔒 Lock student screens";
-  } else {
-    localStorage.setItem("plp_lockdown", "true");
-    btn.textContent = "🔓 Unlock student screens";
+async function fetchLockState() {
+  try {
+    const res = await fetch(LOCKDOWN_API);
+    const data = await res.json();
+    toggleOverlay(!!data.locked);
+  } catch (e) {
+    // Network error — ignore, keep current state
+  }
+}
+
+export function initLockdown() {
+  // Start polling on page load
+  fetchLockState();
+  if (lockdownPollTimer) clearInterval(lockdownPollTimer);
+  lockdownPollTimer = setInterval(fetchLockState, POLL_INTERVAL);
+}
+
+export async function toggleLockdown(btn) {
+  try {
+    const res = await fetch(LOCKDOWN_API);
+    const data = await res.json();
+    const newLocked = !data.locked;
+    await fetch(LOCKDOWN_API, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ locked: newLocked })
+    });
+    btn.textContent = newLocked ? "🔓 Unlock student screens" : "🔒 Lock student screens";
+    // Immediately update local state too
+    toggleOverlay(newLocked);
+  } catch (e) {
+    // Network error — show feedback on the button
+    btn.textContent = "⚠️ Network error — try again";
+    setTimeout(() => {
+      btn.textContent = localStorage.getItem("plp_lockdown") === "true"
+        ? "🔓 Unlock student screens" : "🔒 Lock student screens";
+    }, 2000);
   }
 }
