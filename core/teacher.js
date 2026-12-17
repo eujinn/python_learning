@@ -271,15 +271,19 @@ async function fetchLockState() {
     const data = await res.json();
     toggleOverlay(!!data.locked);
   } catch (e) {
-    // Network error — ignore, keep current state
+    // Network error — fall back to localStorage for local dev
+    toggleOverlay(localStorage.getItem("plp_lockdown") === "true");
   }
 }
 
 export function initLockdown() {
-  // Start polling on page load
   fetchLockState();
   if (lockdownPollTimer) clearInterval(lockdownPollTimer);
   lockdownPollTimer = setInterval(fetchLockState, POLL_INTERVAL);
+  // Fallback: localStorage listener for same-browser local dev
+  window.addEventListener("storage", e => {
+    if (e.key === "plp_lockdown") fetchLockState();
+  });
 }
 
 export async function toggleLockdown(btn) {
@@ -293,14 +297,13 @@ export async function toggleLockdown(btn) {
       body: JSON.stringify({ locked: newLocked })
     });
     btn.textContent = newLocked ? "🔓 Unlock student screens" : "🔒 Lock student screens";
-    // Immediately update local state too
     toggleOverlay(newLocked);
   } catch (e) {
-    // Network error — show feedback on the button
-    btn.textContent = "⚠️ Network error — try again";
-    setTimeout(() => {
-      btn.textContent = localStorage.getItem("plp_lockdown") === "true"
-        ? "🔓 Unlock student screens" : "🔒 Lock student screens";
-    }, 2000);
+    // Network error — fall back to localStorage for local dev
+    const current = localStorage.getItem("plp_lockdown") === "true";
+    const newLocked = !current;
+    localStorage.setItem("plp_lockdown", newLocked ? "true" : "");
+    btn.textContent = newLocked ? "🔓 Unlock student screens" : "🔒 Lock student screens";
+    toggleOverlay(newLocked);
   }
 }
