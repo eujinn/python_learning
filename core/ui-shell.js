@@ -99,7 +99,6 @@ step: document.getElementById("step"),
   badgeGrid: document.getElementById("badgeGrid"),
   nextSkillBanner: document.getElementById("nextSkillBanner"),
   issueBtn: document.getElementById("issueBtn"),
-   lockdownOverlay: document.getElementById("lockdownOverlay"),
    lockdownBtn: document.getElementById("lockdownBtn")
 };
 
@@ -661,5 +660,5 @@ st.forceFreeMode = forceFreeMode;
 /* Boot */
 initEditorScrollSync();
 loadAphorisms();
-initLockdown(els);
+initLockdown();
 buildPicker();
