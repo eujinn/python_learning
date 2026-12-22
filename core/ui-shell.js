@@ -135,7 +135,11 @@ function ins(t) {
   ta.focus();
   if (getGuidedMode()) updateTypingUI();
 }
-ta.addEventListener("input", () => { renderGutter(); hideAphorism(); if (getGuidedMode()) updateTypingUI(); });
+ta.addEventListener("input", () => {
+  renderGutter(); hideAphorism();
+  if (getGuidedMode()) { updateTypingUI(); }
+  else if (st.moduleInfo) { try { localStorage.setItem("plp_" + st.moduleInfo.id + "_code_" + st.cur, els.code.value); } catch {} }
+});
 ta.addEventListener("paste", e => {
   if (getGuidedMode()) {
     e.preventDefault();
@@ -317,12 +321,13 @@ function addRow(i) {
   st.S.rows = i + 1;
 }
 
-function playSound(src) {
+function playSound(src, offset) {
   try {
     const a = document.createElement("audio");
     a.src = src;
-    a.volume = 0.5;
-    a.play();
+    if (offset) a.currentTime = offset;
+    const p = a.play();
+    if (p) p.catch(() => {});
   } catch (_) {}
 }
 
@@ -331,7 +336,7 @@ function finish() {
   exitStep();
   if (L.free) { msg("Change the code and run again.", "info"); return; }
   if (ok) {
-    setTimeout(() => playSound("assets/correct.mp3.mpeg"), 300);
+    setTimeout(() => playSound("assets/correct.mp3", 1), 0);
     st.done.add(st.cur);
     tabs();
     msg("🎉 Every test passed!", "ok");
@@ -341,7 +346,7 @@ function finish() {
     els.reflBox.hidden = false;
     els.reflBox.textContent = `🌟 What you learned: "${st.LESSONS[st.cur].studentReflection}"`;
   } else {
-    playSound("assets/incorrect.MP3.mpeg");
+    playSound("assets/incorrect.mp3");
     msg("Almost! Look at the ❌ lines, fix your code and try again.", "info");
   }
 }
