@@ -148,7 +148,7 @@ export const LESSONS = [
     id: 5,
     tier: "basic",
     title: "Exercise 5: Five Vanilla Scoops",
-    storyProblem: "Bear wants five scoops of vanilla. Write the scoop command five times, once per line. This is a lot of typing — remember what comes next!",
+    storyProblem: "Bear wants five scoops of vanilla. Write scoop(\"vanilla\") five times — one per line. Typing the same thing over and over is tiring!",
     concept: "Repeating a command many times",
     learnFirst: {
       problem: "Bear wants five scoops of vanilla, one per line.",
