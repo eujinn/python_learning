@@ -452,7 +452,9 @@ function load(i) {
   els.ex.hidden = true;
   els.peek.hidden = true;
   els.peek.style.display = "none";
-  els.code.value = L.start || "";
+  let saved;
+  try { saved = localStorage.getItem("plp_" + st.moduleInfo.id + "_code_" + i); } catch {}
+  els.code.value = saved || L.start || "";
   renderGutter();
   els.res.innerHTML = "";
   els.next.hidden = true;
