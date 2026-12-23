@@ -139,8 +139,8 @@ function ins(t) {
 }
 ta.addEventListener("input", () => {
   renderGutter(); hideAphorism();
-  if (getGuidedMode()) { updateTypingUI(); }
-  else if (st.moduleInfo) { try { localStorage.setItem("plp_" + st.moduleInfo.id + "_code_" + st.cur, els.code.value); } catch {} }
+  if (getGuidedMode()) updateTypingUI();
+  if (st.moduleInfo) { try { localStorage.setItem("plp_" + st.moduleInfo.id + "_code_" + st.cur, els.code.value); } catch {} }
 });
 ta.addEventListener("paste", e => {
   if (getGuidedMode()) {
@@ -254,7 +254,7 @@ function run() {
   try {
     prog = parse(els.code.value, L.names, st.moduleInfo.commands || [], st.moduleInfo.allowedSyntax || []);
   } catch (e) {
-    if (e instanceof PyErr) { msg("🐞 " + e.message, "bad"); showAphorism(); return; }
+    if (e instanceof PyErr) { msg("🐞 " + e.message, "bad"); playSound("assets/incorrect.mp3"); showAphorism(); return; }
     throw e;
   }
   const T = [];
@@ -265,7 +265,7 @@ function run() {
     const env = Object.assign({}, env0), ev = [];
     const ctx = { gates: st.moduleInfo.allowedSyntax || [], commands: st.moduleInfo.commands || [], stdout: [], inputs: testInputs };
     try { tr(prog, env, ev, ctx); }
-    catch (e) { msg("🐞 Something went wrong inside your spell.", "bad"); showAphorism(); return; }
+    catch (e) { msg("🐞 Something went wrong inside your spell.", "bad"); playSound("assets/incorrect.mp3"); showAphorism(); return; }
     const callEvents = ev.filter(x => x.k == "call");
     const calls = callEvents.map(c => c.f);
     const sigs = callEvents.map(c => c.args && c.args.length ? c.f + "(" + c.args.map(a => a === undefined || a === null ? "None" : String(a)).join(", ") + ")" : c.f + "()");
